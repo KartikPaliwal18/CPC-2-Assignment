@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspirational Quote Generator</title>
+    <style>
+        /* CSS reset to ensure consistent styling */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #2c3e50; /* Dark blue-grey background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #333;
+        }
+
+        /* Main card container */
+        .card {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        /* Area where the quote or default text sits */
+        .quote-container {
+            margin-bottom: 40px;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .quote-text {
+            font-size: 1.8rem;
+            font-style: italic;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .quote-author {
+            font-size: 1.1rem;
+            color: #e74c3c; /* Accent red/orange color */
+            font-weight: bold;
+            text-align: right;
+            padding-right: 20px;
+        }
+
+        .empty-state {
+            font-size: 1.3rem;
+            color: #95a5a6;
+        }
+
+        /* Styled generate button */
+        .btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+
+        .btn:active {
+            transform: scale(0.96); /* Small click animation */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Daily Inspiration</h1>
+
+        <div class="quote-container">
+            {% if quote %}
+                <div class="quote-text">"{{ quote.content }}"</div>
+                <div class="quote-author">&mdash; {{ quote.author }}</div>
+            {% else %}
+                <div class="empty-state">Click the button to discover something profound.</div>
+            {% endif %}
+        </div>
+
+        <form method="POST">
+            <button type="submit" name="generate-btn" class="btn">Generate Quote</button>
+        </form>
+    </div>
+
+</body>
+</html>
